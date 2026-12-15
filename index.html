@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
@@ -6,7 +6,6 @@
   <title>TB-Alarmanlagen | Thomas Becker – Sicherheitsfachmann</title>
   <meta name="description" content="TB-Alarmanlagen – Ihr Partner für das Suritec FR.ED Frühwarnsystem in Unna & Umgebung. Weil Ihr Schutz Gold wert ist." />
   <meta name="theme-color" content="#0b0b0c" />
-
 
   <style>
     :root {
@@ -29,14 +28,12 @@
       --radius-sm: 10px;
     }
 
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
-
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -52,7 +49,6 @@
       padding: 16px 14px 40px;
     }
 
-
     .container {
       width: 100%;
       max-width: 460px;
@@ -60,7 +56,6 @@
       flex-direction: column;
       gap: 18px;
     }
-
 
     /* Karten-Basis */
     .card {
@@ -73,7 +68,6 @@
       overflow: hidden;
     }
 
-
     .card::before {
       content: "";
       position: absolute;
@@ -85,13 +79,11 @@
       opacity: 0.85;
     }
 
-
     /* Kopfbereich */
     .header-card {
       text-align: center;
       padding: 26px 20px 22px;
     }
-
 
     .logo-wrapper {
       width: 124px;
@@ -106,11 +98,9 @@
       transition: transform 0.2s ease;
     }
 
-
     .logo-wrapper:active {
       transform: scale(0.96);
     }
-
 
     .logo-wrapper img {
       width: 100%;
@@ -121,7 +111,6 @@
       border-radius: 50%;
       display: block;
     }
-
 
     .slogan {
       display: inline-block;
@@ -135,7 +124,6 @@
       margin-bottom: 6px;
     }
 
-
     h1 {
       font-size: 1.55rem;
       font-weight: 800;
@@ -144,13 +132,11 @@
       margin-bottom: 4px;
     }
 
-
     .subtitle {
       font-size: 0.95rem;
       color: var(--text-secondary);
       font-weight: 500;
     }
-
 
     .badge-partner {
       display: inline-flex;
@@ -166,7 +152,6 @@
       font-weight: 600;
     }
 
-
     /* Video-Sektion */
     .section-label {
       font-size: 0.78rem;
@@ -180,7 +165,6 @@
       gap: 8px;
     }
 
-
     .video-box {
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -189,14 +173,12 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
 
-
     video {
       width: 100%;
       display: block;
       max-height: 440px;
       object-fit: cover;
     }
-
 
     /* Buttons */
     .btn {
@@ -215,11 +197,9 @@
       transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
-
     .btn:active {
       transform: scale(0.98);
     }
-
 
     .btn-primary-gold {
       background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 55%, var(--orange-main) 100%);
@@ -227,11 +207,9 @@
       box-shadow: 0 6px 22px var(--orange-glow);
     }
 
-
     .btn-primary-gold:hover {
       filter: brightness(1.06);
     }
-
 
     .btn-orange {
       background: linear-gradient(135deg, #fb923c 0%, var(--orange-main) 100%);
@@ -239,14 +217,12 @@
       box-shadow: 0 6px 20px var(--orange-glow);
     }
 
-
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-top: 12px;
     }
-
 
     .quick-btn {
       display: flex;
@@ -265,12 +241,10 @@
       transition: all 0.18s ease;
     }
 
-
     .quick-btn:hover, .quick-btn:active {
       border-color: var(--gold-main);
       background: rgba(212, 175, 55, 0.1);
     }
-
 
     .quick-btn svg {
       width: 22px;
@@ -278,11 +252,9 @@
       stroke: var(--gold-light);
     }
 
-
     .quick-btn.whatsapp svg {
       stroke: #4ade80;
     }
-
 
     /* Neugier & Produkt-Karte */
     .banner-wrapper {
@@ -292,13 +264,11 @@
       margin-bottom: 14px;
     }
 
-
     .banner-wrapper img {
       width: 100%;
       height: auto;
       display: block;
     }
-
 
     .product-title {
       font-size: 1.15rem;
@@ -307,13 +277,11 @@
       margin-bottom: 6px;
     }
 
-
     .product-lead {
       font-size: 0.92rem;
       color: var(--text-secondary);
       margin-bottom: 14px;
     }
-
 
     /* Aufklappbare Kurz-Erklärung */
     details.info-accordion {
@@ -323,7 +291,6 @@
       margin-bottom: 14px;
       overflow: hidden;
     }
-
 
     details.info-accordion summary {
       list-style: none;
@@ -338,11 +305,9 @@
       user-select: none;
     }
 
-
     details.info-accordion summary::-webkit-details-marker {
       display: none;
     }
-
 
     details.info-accordion summary .chevron {
       transition: transform 0.25s ease;
@@ -350,11 +315,9 @@
       color: var(--orange-main);
     }
 
-
     details.info-accordion[open] summary .chevron {
       transform: rotate(180deg);
     }
-
 
     .accordion-content {
       padding: 12px 15px 15px;
@@ -363,7 +326,6 @@
       border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-
     .accordion-content ul {
       list-style: none;
       display: flex;
@@ -371,12 +333,10 @@
       gap: 8px;
     }
 
-
     .accordion-content li {
       padding-left: 20px;
       position: relative;
     }
-
 
     .accordion-content li::before {
       content: "✦";
@@ -386,14 +346,12 @@
       font-size: 0.82rem;
     }
 
-
     /* Weiterleitungen & VIP-Kreis */
     .link-stack {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-
 
     .link-card-btn {
       display: flex;
@@ -409,12 +367,10 @@
       transition: all 0.2s ease;
     }
 
-
     .link-card-btn:hover, .link-card-btn:active {
       border-color: var(--orange-main);
       background: rgba(249, 115, 22, 0.08);
     }
-
 
     .link-card-text strong {
       display: block;
@@ -423,13 +379,11 @@
       margin-bottom: 2px;
     }
 
-
     .link-card-text span {
       display: block;
       font-size: 0.8rem;
       color: var(--text-muted);
     }
-
 
     .arrow-badge {
       width: 32px;
@@ -444,7 +398,6 @@
       font-weight: 700;
     }
 
-
     /* Social Media */
     .social-row {
       display: grid;
@@ -452,7 +405,6 @@
       gap: 10px;
       margin-top: 14px;
     }
-
 
     .social-btn {
       display: flex;
@@ -470,18 +422,15 @@
       transition: all 0.18s ease;
     }
 
-
     .social-btn:hover {
       border-color: var(--gold-main);
       color: var(--text-primary);
     }
 
-
     /* QR-Code Bereich */
     .qr-section {
       text-align: center;
     }
-
 
     .qr-box {
       display: inline-block;
@@ -493,19 +442,16 @@
       margin: 8px 0 10px;
     }
 
-
     .qr-box img {
       display: block;
       width: 168px;
       height: 168px;
     }
 
-
     .qr-hint {
       font-size: 0.82rem;
       color: var(--text-muted);
     }
-
 
     /* Footer */
     footer {
@@ -519,14 +465,12 @@
       gap: 10px;
     }
 
-
     .legal-links {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 14px;
     }
-
 
     .legal-link-btn {
       background: none;
@@ -540,11 +484,9 @@
       transition: color 0.18s ease;
     }
 
-
     .legal-link-btn:hover {
       color: var(--gold-light);
     }
-
 
     .counter-wrap {
       margin-top: 2px;
@@ -552,7 +494,6 @@
       justify-content: center;
       align-items: center;
     }
-
 
     /* Modals (Statistik & Rechtliches) */
     .modal-backdrop {
@@ -567,11 +508,9 @@
       padding: 16px;
     }
 
-
     .modal-backdrop.active {
       display: flex;
     }
-
 
     .modal-dialog {
       background: #141418;
@@ -586,7 +525,6 @@
       text-align: left;
     }
 
-
     .modal-dialog h3 {
       color: var(--gold-light);
       font-size: 1.08rem;
@@ -595,7 +533,6 @@
       justify-content: space-between;
       align-items: center;
     }
-
 
     .legal-text {
       font-size: 0.84rem;
@@ -607,11 +544,9 @@
       margin-bottom: 16px;
     }
 
-
     .legal-text strong {
       color: var(--text-primary);
     }
-
 
     .stats-list {
       list-style: none;
@@ -622,7 +557,6 @@
       font-size: 0.86rem;
     }
 
-
     .stats-list li {
       display: flex;
       justify-content: space-between;
@@ -631,18 +565,15 @@
       border-radius: 8px;
     }
 
-
     .stats-list li span:last-child {
       font-weight: 700;
       color: var(--orange-main);
     }
 
-
     .modal-actions {
       display: flex;
       gap: 8px;
     }
-
 
     .modal-actions button {
       flex: 1;
@@ -654,12 +585,10 @@
       cursor: pointer;
     }
 
-
     .btn-gold-modal {
       background: var(--gold-main);
       color: #09090b;
     }
-
 
     .btn-muted-modal {
       background: rgba(255, 255, 255, 0.1);
@@ -669,9 +598,7 @@
 </head>
 <body>
 
-
   <main class="container">
-
 
     <!-- 1. KOPFBEREICH -->
     <header class="card header-card">
@@ -686,7 +613,6 @@
       </div>
     </header>
 
-
     <!-- 2. BEGRÜSSUNGSVIDEO -->
     <section class="card">
       <div class="section-label">
@@ -700,13 +626,11 @@
       </div>
     </section>
 
-
     <!-- 3. KONTAKT & DIREKT-BUTTONS -->
     <section class="card">
       <div class="section-label">
         <span>📇</span> Direktkontakt
       </div>
-
 
       <button type="button" class="btn btn-primary-gold" id="btnSaveVcard" data-track="vcard_download">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
@@ -717,7 +641,6 @@
         Kontakt im Handy speichern (.vcf)
       </button>
 
-
       <div class="quick-grid">
         <a href="tel:+4915785267111" class="quick-btn" data-track="call_click">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -726,6 +649,348 @@
           Anrufen
         </a>
 
-
         <a href="https://wa.me/4915785267111?text=Hallo%20Thomas%2C%20ich%20habe%20deine%20digitale%20Visitenkarte%20gesehen%20und%20habe%20eine%20Frage%20zum%20FR.ED%20Fr%C3%BChwarnsystem." target="_blank" rel="noopener" class="quick-btn whatsapp" data-track="whatsapp_click">
-          <svg
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          WhatsApp
+        </a>
+
+        <a href="mailto:info@tb-alarmanlagen.de?subject=Anfrage%20%C3%BCber%20digitale%20Visitenkarte" class="quick-btn" data-track="email_click">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          E-Mail
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. NEUGIER- & PRODUKT-KARTE -->
+    <section class="card">
+      <div class="section-label">
+        <span>⚡</span> Einbruchschutz neu gedacht
+      </div>
+
+      <div class="banner-wrapper">
+        <img src="suritec-fred-banner.jpg" alt="Suritec FR.ED Frühwarnsystem" />
+      </div>
+
+      <h2 class="product-title">Das Suritec FR.ED Frühwarnsystem</h2>
+      <p class="product-lead">
+        Schlägt Alarm, <strong>bevor</strong> der Täter überhaupt im Haus ist – ganz ohne aufwendige Verkabelung oder Baustelle.
+      </p>
+
+      <details class="info-accordion" data-track="fred_accordion">
+        <summary>
+          <span>Wie funktioniert FR.ED in 30 Sekunden?</span>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="accordion-content">
+          <ul>
+            <li><strong>Frühzeitige Erkennung:</strong> Erkennt schon den Hebel- oder Aufbruchversuch an Außenfenstern und Türen über feinste Druck- und Infraschall-Veränderungen.</li>
+            <li><strong>Sofort startklar:</strong> Ein zentrales Gerät schützt das gesamte Objekt – ohne Bewegungsmelder in jedem Zimmer und ohne Bohren.</li>
+            <li><strong>Volle Bewegungsfreiheit:</strong> Sie und Ihre Haustiere bewegen sich im Haus völlig frei, während die Außenhaut scharf geschaltet ist.</li>
+            <li><strong>Live erlebbar:</strong> Ich demonstriere Ihnen die Wirkung direkt bei Ihnen vor Ort – real, hörbar und unverbindlich.</li>
+          </ul>
+        </div>
+      </details>
+
+      <a href="https://wa.me/4915785267111?text=Hallo%20Thomas%2C%20ich%20m%C3%B6chte%20gerne%20einen%20kostenlosen%205-Minuten-Live-Test%20mit%20dem%20FR.ED%20Fr%C3%BChwarnsystem%20bei%20mir%20vor%20Ort%20anfragen." target="_blank" rel="noopener" class="btn btn-orange" data-track="live_test_cta">
+        🔥 Kostenlosen 5-Minuten-Live-Test vor Ort anfragen
+      </a>
+    </section>
+
+    <!-- 5. WEITERLEITUNGEN, VIP-KREIS & SOCIAL MEDIA -->
+    <section class="card">
+      <div class="section-label">
+        <span>🔗</span> Mehr erfahren & Vorteile sichern
+      </div>
+
+      <div class="link-stack">
+        <a href="https://partner.suri-tec.de/?partnerid=15322" target="_blank" rel="noopener" class="link-card-btn" data-track="suritec_partner_link">
+          <div class="link-card-text">
+            <strong>Offizielle Suritec-Partnerseite</strong>
+            <span>Alle System-Details & Infos direkt über mein Partnerportal</span>
+          </div>
+          <div class="arrow-badge">→</div>
+        </a>
+
+        <a href="https://docs.google.com/forms/d/1QnJgCwRUzLu7TJS4g43PjOysm0Ox5P9ZKnWlKyXju9w/viewform" target="_blank" rel="noopener" class="link-card-btn" data-track="vip_form_link">
+          <div class="link-card-text">
+            <strong>VIP-Kreis & Empfehlungs-Vorteil sichern</strong>
+            <span>Exklusive Sicherheits-Tipps & attraktive Prämien sichern</span>
+          </div>
+          <div class="arrow-badge">★</div>
+        </a>
+      </div>
+
+      <div class="social-row">
+        <a href="https://www.youtube.com/@tbalarmanlagen" target="_blank" rel="noopener" class="social-btn" data-track="social_youtube">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          YouTube
+        </a>
+
+        <a href="https://www.instagram.com/tb.alarmanlagen" target="_blank" rel="noopener" class="social-btn" data-track="social_instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          Instagram
+        </a>
+
+        <a href="https://www.facebook.com/search/top?q=TB%20Alarmanlagen" target="_blank" rel="noopener" class="social-btn" data-track="social_facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+          </svg>
+          Facebook
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. QR-CODE ZUM WEITERZEIGEN -->
+    <section class="card qr-section">
+      <div class="section-label" style="justify-content: center;">
+        <span>📱</span> Direkt weiterempfehlen
+      </div>
+      <div class="qr-box">
+        <img id="qrCodeImg" src="" alt="QR-Code zur digitalen Visitenkarte" />
+      </div>
+      <p class="qr-hint">Einfach mit der Handykamera scannen & Karte teilen</p>
+    </section>
+
+    <!-- 7. FOOTER, RECHTLICHES & BESUCHERZÄHLER -->
+    <footer>
+      <div>© <span id="currentYear"></span> TB-Alarmanlagen • Thomas Becker • 59425 Unna</div>
+
+      <div class="legal-links">
+        <button type="button" class="legal-link-btn" id="btnOpenImpressum">Impressum</button>
+        <span>•</span>
+        <button type="button" class="legal-link-btn" id="btnOpenDatenschutz">Datenschutz</button>
+      </div>
+
+      <div class="counter-wrap">
+        <script language="JavaScript" src="https://www.besucherzaehler-kostenlos.de/js/counter.js.php?count=1&id=thomasbeckerde-svg.github.iotb-alarmanlagen&start=1000&design=3d"></script>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- MODAL: IMPRESSUM -->
+  <div class="modal-backdrop" id="impressumModal">
+    <div class="modal-dialog">
+      <h3><span>⚖️ Impressum</span></h3>
+      <div class="legal-text">
+        <p><strong>Angaben gemäß § 5 DDG:</strong><br />
+        TB-Alarmanlagen<br />
+        Inhaber: Thomas Becker<br />
+        Salinenstraße 2e<br />
+        59425 Unna</p>
+
+        <p><strong>Kontakt:</strong><br />
+        Telefon: +49 1578 5267111<br />
+        E-Mail: info@tb-alarmanlagen.de<br />
+        Web: www.tb-alarmanlagen.de</p>
+
+        <p><strong>Tätigkeitsbereich:</strong><br />
+        Vertrieb und Beratung für Sicherheitstechnik (Autorisierter Vertriebspartner der Suritec Systems GmbH, Partner-ID: 15322).</p>
+
+        <p><strong>Streitbeilegung:</strong><br />
+        Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-gold-modal" data-close-modal="impressumModal">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DATENSCHUTZ -->
+  <div class="modal-backdrop" id="datenschutzModal">
+    <div class="modal-dialog">
+      <h3><span>🔒 Datenschutzerklärung</span></h3>
+      <div class="legal-text">
+        <p><strong>1. Verantwortlicher</strong><br />
+        Verantwortlich für die Datenverarbeitung auf dieser digitalen Visitenkarte ist Thomas Becker, TB-Alarmanlagen, Salinenstraße 2e, 59425 Unna, E-Mail: info@tb-alarmanlagen.de.</p>
+
+        <p><strong>2. Hosting über GitHub Pages</strong><br />
+        Diese Seite wird über GitHub Pages (GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) bereitgestellt. Beim Aufruf werden technisch notwendige Server-Logdaten (z. B. IP-Adresse, Browsertyp, Uhrzeit) zur Auslieferung und Sicherheit der Seite verarbeitet (Art. 6 Abs. 1 lit. f DSGVO).</p>
+
+        <p><strong>3. Kontaktaufnahme (Telefon, WhatsApp, E-Mail, Formular)</strong><br />
+        Wenn Sie uns per Telefon, E-Mail, WhatsApp oder über das verlinkte Google-Formular kontaktieren, werden Ihre Angaben zur Bearbeitung Ihrer Anfrage verarbeitet (Art. 6 Abs. 1 lit. b DSGVO). Bei Nutzung von WhatsApp (WhatsApp Ireland Ltd.) oder Google-Diensten (Google Ireland Ltd.) gelten ergänzend deren Datenschutzbestimmungen.</p>
+
+        <p><strong>4. Besucherzähler & QR-Code</strong><br />
+        Zur statistischen Auswertung der Seitenaufrufe ist ein externer Besucherzähler (besucherzaehler-kostenlos.de) sowie zur Darstellung des QR-Codes der Dienst api.qrserver.com eingebunden. Hierbei wird Ihre IP-Adresse technisch bedingt an den jeweiligen Server übermittelt (Art. 6 Abs. 1 lit. f DSGVO). Eigene Tracking-Cookies werden von dieser Visitenkarte nicht gesetzt.</p>
+
+        <p><strong>5. Ihre Rechte</strong><br />
+        Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf Auskunft, Berichtigung, Löschung oder Einschränkung der Verarbeitung Ihrer personenbezogenen Daten.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-gold-modal" data-close-modal="datenschutzModal">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VERSTECKTE KLICK-STATISTIK (3x auf Logo tippen) -->
+  <div class="modal-backdrop" id="statsModal">
+    <div class="modal-dialog">
+      <h3><span>📊 V-Card Klick-Statistik</span></h3>
+      <ul class="stats-list" id="statsList"></ul>
+      <div class="modal-actions">
+        <button type="button" class="btn-muted-modal" id="btnResetStats">Zurücksetzen</button>
+        <button type="button" class="btn-gold-modal" data-close-modal="statsModal">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Aktuelles Jahr setzen
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    // 2. Dynamischen QR-Code für die aktuelle Seite erzeugen
+    (function setupQRCode() {
+      const targetUrl = window.location.href.startsWith("http")
+        ? window.location.href
+        : "https://thomasbeckerde-svg.github.io/tb-alarmanlagen/";
+      const qrImg = document.getElementById("qrCodeImg");
+      qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&data=" + encodeURIComponent(targetUrl);
+    })();
+
+    // 3. vCard (.vcf) Download generieren
+    document.getElementById("btnSaveVcard").addEventListener("click", function () {
+      const vcardLines = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Becker;Thomas;;;",
+        "FN:Thomas Becker – TB-Alarmanlagen",
+        "ORG:TB-Alarmanlagen",
+        "TITLE:Sicherheitsfachmann (Autorisierter Suritec-Partner)",
+        "TEL;TYPE=CELL,VOICE:+4915785267111",
+        "EMAIL;TYPE=PREF,INTERNET:info@tb-alarmanlagen.de",
+        "URL:https://www.tb-alarmanlagen.de",
+        "ADR;TYPE=WORK:;;;Unna;;59425;Deutschland",
+        "NOTE:Suritec FR.ED Frühwarnsystem – Weil Ihr Schutz Gold wert ist.",
+        "END:VCARD"
+      ];
+
+      const blob = new Blob([vcardLines.join("\r\n")], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Thomas_Becker_TB-Alarmanlagen.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // 4. Rechtliche Modals (Impressum & Datenschutz)
+    document.getElementById("btnOpenImpressum").addEventListener("click", function () {
+      document.getElementById("impressumModal").classList.add("active");
+    });
+
+    document.getElementById("btnOpenDatenschutz").addEventListener("click", function () {
+      document.getElementById("datenschutzModal").classList.add("active");
+    });
+
+    document.querySelectorAll("[data-close-modal]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.getElementById(btn.getAttribute("data-close-modal")).classList.remove("active");
+      });
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach(function (backdrop) {
+      backdrop.addEventListener("click", function (e) {
+        if (e.target === backdrop) {
+          backdrop.classList.remove("active");
+        }
+      });
+    });
+
+    // 5. Lokales Klick-Tracking & versteckter 3-fach-Tipp auf das Logo
+    (function setupTracking() {
+      const STORAGE_KEY = "tb_vcard_stats_v1";
+      const labels = {
+        page_views: "Seitenaufrufe (dieses Gerät)",
+        vcard_download: "Kontakt gespeichert (.vcf)",
+        call_click: "Anrufen geklickt",
+        whatsapp_click: "WhatsApp Direktkontakt",
+        email_click: "E-Mail geklickt",
+        fred_accordion: "FR.ED Erklärung geöffnet",
+        live_test_cta: "5-Minuten-Live-Test angefragt",
+        suritec_partner_link: "Suritec-Partnerseite",
+        vip_form_link: "VIP-Kreis Formular",
+        social_youtube: "YouTube Kanal",
+        social_instagram: "Instagram Profil",
+        social_facebook: "Facebook"
+      };
+
+      function getStats() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function incrementStat(key) {
+        const stats = getStats();
+        stats[key] = (stats[key] || 0) + 1;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+        } catch (e) {}
+      }
+
+      incrementStat("page_views");
+
+      document.querySelectorAll("[data-track]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          incrementStat(el.getAttribute("data-track"));
+        });
+      });
+
+      let tapCount = 0;
+      let tapTimer = null;
+      const logoTrigger = document.getElementById("secretLogoTrigger");
+      const statsModal = document.getElementById("statsModal");
+      const statsList = document.getElementById("statsList");
+
+      function renderStats() {
+        const stats = getStats();
+        statsList.innerHTML = "";
+        Object.keys(labels).forEach(function (key) {
+          const li = document.createElement("li");
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = labels[key];
+          const valSpan = document.createElement("span");
+          valSpan.textContent = stats[key] || 0;
+          li.appendChild(nameSpan);
+          li.appendChild(valSpan);
+          statsList.appendChild(li);
+        });
+      }
+
+      logoTrigger.addEventListener("click", function () {
+        tapCount++;
+        clearTimeout(tapTimer);
+        if (tapCount >= 3) {
+          tapCount = 0;
+          renderStats();
+          statsModal.classList.add("active");
+        } else {
+          tapTimer = setTimeout(function () {
+            tapCount = 0;
+          }, 700);
+        }
+      });
+
+      document.getElementById("btnResetStats").addEventListener("click", function () {
+        localStorage.removeItem(STORAGE_KEY);
+        renderStats();
+      });
+    })();
+  </script>
+</body>
+</html>
