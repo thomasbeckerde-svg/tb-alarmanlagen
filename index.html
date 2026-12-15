@@ -1,549 +1,986 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="pageTitle">TB-Alarmanlagen - Partner</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <style>
-        :root {
-            --primär: #111111;
-            --sekundär: #1C1C1C;
-            --card-bg: #181818;
-            --text: #FFFFFF;
-            --text-muted: #A0A0A0;
-            --border-color: #2D2D2D;
-            --schatten: 0 20px 40px rgba(0,0,0,0.6);
-            --gruen: #28a745;
-            --orange: #FF6600;
-            --blau: #007bff;
-            --lila: #6f42c1;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>TB-Alarmanlagen | Thomas Becker – Sicherheitsfachmann</title>
+  <meta name="description" content="TB-Alarmanlagen – Ihr Partner für das Suritec FR.ED Frühwarnsystem in Unna & Umgebung. Weil Ihr Schutz Gold wert ist." />
+  <meta name="theme-color" content="#0b0b0c" />
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Inter', sans-serif;
-            -webkit-font-smoothing: antialiased;
-        }
 
-        body {
-            background-color: var(--primär);
-            color: var(--text);
-            line-height: 1.6;
-            padding: 0;
-            overflow-x: hidden;
-        }
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --bg-card: #121216;
+      --bg-card-elevated: #19191f;
+      --gold-light: #f6d365;
+      --gold-main: #d4af37;
+      --gold-dark: #9e7b18;
+      --orange-main: #f97316;
+      --orange-glow: rgba(249, 115, 22, 0.28);
+      --gold-glow: rgba(212, 175, 55, 0.22);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(212, 175, 55, 0.22);
+      --border-strong: rgba(212, 175, 55, 0.5);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
 
-        header {
-            background: var(--sekundär);
-            border-bottom: 1px solid var(--border-color);
-            padding: 15px 20px;
-            text-align: center;
-        }
 
-        .header-title {
-            font-weight: 900;
-            font-size: 1.1rem;
-            color: var(--orange);
-            margin-bottom: 3px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        .header-subtitle {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
 
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 20px;
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(249, 115, 22, 0.08) 0%, transparent 45%);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px 14px 40px;
+    }
 
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 25px 20px;
-            margin-bottom: 20px;
-            box-shadow: var(--schatten);
-            text-align: center;
-        }
 
-        .hero-img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 12px;
-            margin: 15px 0;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-        }
+    .container {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
 
-        .video-container {
-            margin: 20px 0;
-            text-align: center;
-        }
 
-        #mainVideo {
-            width: 100%;
-            max-width: 100%;
-            height: auto;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-            background: #000;
-        }
+    /* Karten-Basis */
+    .card {
+      background: linear-gradient(165deg, var(--bg-card-elevated) 0%, var(--bg-card) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
 
-        h2 {
-            font-size: 1.25rem;
-            font-weight: 800;
-            margin: 15px 0 10px 0;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
 
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 15px;
-        }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-main), var(--orange-main), transparent);
+      opacity: 0.85;
+    }
 
-        .notice-box {
-            background: rgba(255, 102, 0, 0.1);
-            border-left: 4px solid var(--orange);
-            padding: 12px;
-            border-radius: 6px;
-            margin: 15px 0 20px 0;
-            font-size: 0.9rem;
-            text-align: left;
-            color: var(--text);
-        }
 
-        .toggle-group {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
+    /* Kopfbereich */
+    .header-card {
+      text-align: center;
+      padding: 26px 20px 22px;
+    }
 
-        .toggle-btn {
-            flex: 1;
-            background: var(--sekundär);
-            border: 1px solid var(--border-color);
-            color: var(--text);
-            padding: 12px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.2s;
-        }
 
-        .toggle-btn.active {
-            border-color: var(--orange);
-            background: #252525;
-            box-shadow: 0 0 10px rgba(255, 102, 0, 0.3);
-        }
+    .logo-wrapper {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-main), var(--orange-main));
+      box-shadow: 0 0 28px var(--gold-glow);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
 
-        .action-btn {
-            width: 100%;
-            padding: 15px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            cursor: pointer;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 12px;
-            color: white;
-            transition: opacity 0.2s, transform 0.1s;
-            border: none;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        }
 
-        .action-btn:hover {
-            opacity: 0.92;
-            transform: translateY(-1px);
-        }
+    .logo-wrapper:active {
+      transform: scale(0.96);
+    }
 
-        .btn-green { background-color: var(--gruen); }
-        .btn-orange { background-color: var(--orange); }
-        .btn-blue { background-color: var(--blau); }
-        .btn-purple { background-color: var(--lila); }
 
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.85);
-            align-items: center;
-            justify-content: center;
-            padding: 15px;
-            overflow-y: auto;
-        }
+    .logo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background-color: #09090b;
+      border-radius: 50%;
+      display: block;
+    }
 
-        .modal-content {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 20px;
-            border-radius: 16px;
-            width: 100%;
-            max-width: 450px;
-            box-shadow: var(--schatten);
-            text-align: left;
-            margin: auto;
-        }
 
-        .modal-content h3 {
-            margin-bottom: 5px;
-            font-size: 1.1rem;
-            color: var(--orange);
-            text-transform: uppercase;
-        }
+    .slogan {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--gold-light), var(--orange-main));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
 
-        .form-row {
-            display: flex;
-            gap: 10px;
-        }
 
-        .form-group {
-            margin-bottom: 12px;
-            flex: 1;
-        }
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
 
-        .form-group label {
-            display: block;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
 
-        .form-group input {
-            width: 100%;
-            padding: 11px;
-            border-radius: 8px;
-            border: 1.5px solid #444;
-            background: #2A2A2A;
-            color: #FFFFFF;
-            font-size: 0.95rem;
-        }
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
 
-        .form-group input::placeholder {
-            color: #888888;
-        }
 
-        .form-group input:focus {
-            outline: none;
-            border-color: var(--orange);
-            background: #333333;
-        }
+    .badge-partner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      font-size: 0.78rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
 
-        .empfehlung-section {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px dashed var(--border-color);
-            padding: 12px;
-            border-radius: 10px;
-            margin-top: 10px;
-            margin-bottom: 12px;
-        }
 
-        .empfehlung-section h4 {
-            font-size: 0.85rem;
-            color: var(--orange);
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
+    /* Video-Sektion */
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-main);
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-        .modal-buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-        }
 
-        .close-btn {
-            background: var(--sekundär);
-            color: var(--text);
-            border: 1px solid var(--border-color);
-        }
+    .video-box {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #000;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
 
-        footer {
-            text-align: center;
-            padding: 20px;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            border-top: 1px solid var(--border-color);
-            margin-top: 30px;
-        }
-    </style>
+
+    video {
+      width: 100%;
+      display: block;
+      max-height: 440px;
+      object-fit: cover;
+    }
+
+
+    /* Buttons */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+
+    .btn-primary-gold {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 55%, var(--orange-main) 100%);
+      color: #0b0b0c;
+      box-shadow: 0 6px 22px var(--orange-glow);
+    }
+
+
+    .btn-primary-gold:hover {
+      filter: brightness(1.06);
+    }
+
+
+    .btn-orange {
+      background: linear-gradient(135deg, #fb923c 0%, var(--orange-main) 100%);
+      color: #0b0b0c;
+      box-shadow: 0 6px 20px var(--orange-glow);
+    }
+
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+
+    .quick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 8px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+
+    .quick-btn:hover, .quick-btn:active {
+      border-color: var(--gold-main);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+
+    .quick-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--gold-light);
+    }
+
+
+    .quick-btn.whatsapp svg {
+      stroke: #4ade80;
+    }
+
+
+    /* Neugier & Produkt-Karte */
+    .banner-wrapper {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+
+    .banner-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+
+    .product-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+
+    .product-lead {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+
+    /* Aufklappbare Kurz-Erklärung */
+    details.info-accordion {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+
+    details.info-accordion summary {
+      list-style: none;
+      padding: 13px 15px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+
+    details.info-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+
+    details.info-accordion summary .chevron {
+      transition: transform 0.25s ease;
+      font-size: 0.85rem;
+      color: var(--orange-main);
+    }
+
+
+    details.info-accordion[open] summary .chevron {
+      transform: rotate(180deg);
+    }
+
+
+    .accordion-content {
+      padding: 12px 15px 15px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+
+    .accordion-content ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+
+    .accordion-content li {
+      padding-left: 20px;
+      position: relative;
+    }
+
+
+    .accordion-content li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--orange-main);
+      font-size: 0.82rem;
+    }
+
+
+    /* Weiterleitungen & VIP-Kreis */
+    .link-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+
+    .link-card-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+
+    .link-card-btn:hover, .link-card-btn:active {
+      border-color: var(--orange-main);
+      background: rgba(249, 115, 22, 0.08);
+    }
+
+
+    .link-card-text strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--gold-light);
+      margin-bottom: 2px;
+    }
+
+
+    .link-card-text span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+
+    .arrow-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+
+    /* Social Media */
+    .social-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 8px;
+      border-radius: var(--radius-sm);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+
+    .social-btn:hover {
+      border-color: var(--gold-main);
+      color: var(--text-primary);
+    }
+
+
+    /* QR-Code Bereich */
+    .qr-section {
+      text-align: center;
+    }
+
+
+    .qr-box {
+      display: inline-block;
+      padding: 12px;
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--gold-main);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+      margin: 8px 0 10px;
+    }
+
+
+    .qr-box img {
+      display: block;
+      width: 168px;
+      height: 168px;
+    }
+
+
+    .qr-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 8px 12px 20px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+
+    .counter-wrap {
+      opacity: 0.85;
+      transform: scale(0.92);
+    }
+
+
+    /* Verstecktes Statistik-Modal */
+    .stats-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+
+    .stats-modal.active {
+      display: flex;
+    }
+
+
+    .stats-dialog {
+      background: #141418;
+      border: 1px solid var(--gold-main);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+
+    .stats-dialog h3 {
+      color: var(--gold-light);
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+
+    .stats-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+    }
+
+
+    .stats-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+    }
+
+
+    .stats-list li span:last-child {
+      font-weight: 700;
+      color: var(--orange-main);
+    }
+
+
+    .stats-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+
+    .stats-actions button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+
+    .btn-close-stats {
+      background: var(--gold-main);
+      color: #09090b;
+    }
+
+
+    .btn-reset-stats {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-secondary);
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="header-title" id="headerName">TB-ALARMANLAGEN &ndash; Partner: Thomas Becker</div>
-        <div class="header-subtitle" id="headerOrt">Ihr regionaler Experte vor Ort</div>
+
+  <main class="container">
+
+
+    <!-- 1. KOPFBEREICH -->
+    <header class="card header-card">
+      <div class="logo-wrapper" id="secretLogoTrigger" title="TB-Alarmanlagen">
+        <img src="logo-tb.jpg" alt="TB-Alarmanlagen Logo" />
+      </div>
+      <div class="slogan">„Weil Ihr Schutz Gold wert ist.“</div>
+      <h1>Thomas Becker</h1>
+      <p class="subtitle">Sicherheitsfachmann • 59425 Unna</p>
+      <div class="badge-partner">
+        <span>🛡️</span> Autorisierter Suritec-Partner (ID: 15322)
+      </div>
     </header>
 
-    <audio id="bgMusic" loop>
-        <source src="hintergrund.mp3" type="audio/mpeg">
-    </audio>
 
-    <div class="container">
-        
-        <div class="card">
-            <!-- Bild -->
-            <img src="image1.png" alt="Suritec FR.ED" class="hero-img">
-            
-            <!-- Video mit Steuerleiste -->
-            <div class="video-container">
-                <video id="mainVideo" controls playsinline>
-                    <source src="video1.mp4" type="video/mp4">
-                    Ihr Browser unterstützt kein Video.
-                </video>
-            </div>
-            
-            <h2>ÜBERBLICK: SURITEC FR.ED</h2>
-            <p class="subtitle">Das intelligente Einbruch-Frühwarnsystem für Ihr Zuhause & Gewerberäume im Sauerland & Ruhrgebiet.</p>
-            
-            <div class="notice-box">
-                <i class="fa-solid fa-gas-pump" style="color: var(--orange);"></i> <strong>Tankgutschein-Aktion:</strong> 30 € bei Kaufabschluss + 50 € bei Inbetriebnahme!
-            </div>
+    <!-- 2. BEGRÜSSUNGSVIDEO -->
+    <section class="card">
+      <div class="section-label">
+        <span>▶</span> Persönliche Begrüßung
+      </div>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="logo-tb.jpg">
+          <source src="11Begruessung.mp4" type="video/mp4" />
+          Ihr Browser unterstützt dieses Videoformat leider nicht.
+        </video>
+      </div>
+    </section>
 
-            <div style="text-align: left; font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; color: var(--text-muted);">
-                Wählen Sie Ihr Anliegen:
-            </div>
 
-            <div class="toggle-group">
-                <button type="button" class="toggle-btn active" id="btnPrivat" onclick="setTarget('Privatkunde')">
-                    <i class="fa-solid fa-house"></i> Privatkunde
-                </button>
-                <button type="button" class="toggle-btn" id="btnGewerbe" onclick="setTarget('Gewerbe')">
-                    <i class="fa-solid fa-building"></i> Gewerbe
-                </button>
-            </div>
+    <!-- 3. KONTAKT & DIREKT-BUTTONS -->
+    <section class="card">
+      <div class="section-label">
+        <span>📇</span> Direktkontakt
+      </div>
 
-            <button type="button" class="action-btn btn-green" onclick="openModal('FR.ED kostenlos testen')">
-                <i class="fa-solid fa-rocket"></i> FR.ED kostenlos testen
-            </button>
 
-            <button type="button" class="action-btn btn-orange" onclick="openModal('Empfehlen & Tankgutschein sichern')">
-                <i class="fa-solid fa-gas-pump"></i> Empfehlen &amp; Tankgutschein sichern
-            </button>
+      <button type="button" class="btn btn-primary-gold" id="btnSaveVcard" data-track="vcard_download">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+          <polyline points="17 21 17 13 7 13 7 21"></polyline>
+          <polyline points="7 3 7 8 15 8"></polyline>
+        </svg>
+        Kontakt im Handy speichern (.vcf)
+      </button>
 
-            <button type="button" class="action-btn btn-blue" onclick="openModal('Partner werden')">
-                <i class="fa-solid fa-handshake"></i> Partner werden
-            </button>
 
-            <button type="button" class="action-btn btn-purple" id="musicToggle">
-                <i class="fa-solid fa-music"></i> Hintergrundmusik ein / aus
-            </button>
+      <div class="quick-grid">
+        <a href="tel:+4915785267111" class="quick-btn" data-track="call_click">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          Anrufen
+        </a>
+
+
+        <a href="https://wa.me/4915785267111?text=Hallo%20Thomas%2C%20ich%20habe%20deine%20digitale%20Visitenkarte%20gesehen%20und%20habe%20eine%20Frage%20zum%20FR.ED%20Fr%C3%BChwarnsystem." target="_blank" rel="noopener" class="quick-btn whatsapp" data-track="whatsapp_click">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          WhatsApp
+        </a>
+
+
+        <a href="mailto:info@tb-alarmanlagen.de?subject=Anfrage%20%C3%BCber%20digitale%20Visitenkarte" class="quick-btn" data-track="email_click">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          E-Mail
+        </a>
+      </div>
+    </section>
+
+
+    <!-- 4. NEUGIER- & PRODUKT-KARTE -->
+    <section class="card">
+      <div class="section-label">
+        <span>⚡</span> Einbruchschutz neu gedacht
+      </div>
+
+
+      <div class="banner-wrapper">
+        <img src="suritec-fred-banner.jpg" alt="Suritec FR.ED Frühwarnsystem" />
+      </div>
+
+
+      <h2 class="product-title">Das Suritec FR.ED Frühwarnsystem</h2>
+      <p class="product-lead">
+        Schlägt Alarm, <strong>bevor</strong> der Täter überhaupt im Haus ist – ganz ohne aufwendige Verkabelung oder Baustelle.
+      </p>
+
+
+      <details class="info-accordion" data-track="fred_accordion">
+        <summary>
+          <span>Wie funktioniert FR.ED in 30 Sekunden?</span>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="accordion-content">
+          <ul>
+            <li><strong>Frühzeitige Erkennung:</strong> Erkennt schon den Hebel- oder Aufbruchversuch an Außenfenstern und Türen über feinste Druck- und Infraschall-Veränderungen.</li>
+            <li><strong>Sofort startklar:</strong> Ein zentrales Gerät schützt das gesamte Objekt – ohne Bewegungsmelder in jedem Zimmer und ohne Bohren.</li>
+            <li><strong>Volle Bewegungsfreiheit:</strong> Sie und Ihre Haustiere bewegen sich im Haus völlig frei, während die Außenhaut scharf geschaltet ist.</li>
+            <li><strong>Live erlebbar:</strong> Ich demonstriere Ihnen die Wirkung direkt bei Ihnen vor Ort – real, hörbar und unverbindlich.</li>
+          </ul>
         </div>
+      </details>
 
-    </div>
 
-    <div id="actionModal" class="modal">
-        <div class="modal-content">
-            <h3 id="modalTitle">Anfrage erfassen</h3>
-            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">Bitte füllen Sie Ihre Kontaktdaten aus:</p>
-            
-            <form id="contactForm" onsubmit="submitForm(event)">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="vorname">Vorname</label>
-                        <input type="text" id="vorname" required placeholder="Vorname">
-                    </div>
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" required placeholder="Nachname">
-                    </div>
-                </div>
+      <a href="https://wa.me/4915785267111?text=Hallo%20Thomas%2C%20ich%20m%C3%B6chte%20gerne%20einen%20kostenlosen%205-Minuten-Live-Test%20mit%20dem%20FR.ED%20Fr%C3%BChwarnsystem%20bei%20mir%20vor%20Ort%20anfragen." target="_blank" rel="noopener" class="btn btn-orange" data-track="live_test_cta">
+        🔥 Kostenlosen 5-Minuten-Live-Test vor Ort anfragen
+      </a>
+    </section>
 
-                <div class="form-group">
-                    <label for="email">E-Mail-Adresse</label>
-                    <input type="email" id="email" required placeholder="email@beispiel.de">
-                </div>
 
-                <div class="form-group">
-                    <label for="telefon">Telefonnummer</label>
-                    <input type="tel" id="telefon" required placeholder="0176 / 12345678">
-                </div>
+    <!-- 5. WEITERLEITUNGEN, VIP-KREIS & SOCIAL MEDIA -->
+    <section class="card">
+      <div class="section-label">
+        <span>🔗</span> Mehr erfahren & Vorteile sichern
+      </div>
 
-                <div class="form-group">
-                    <label for="adresse">Straße & Hausnummer / Ort</label>
-                    <input type="text" id="adresse" required placeholder="Musterstraße 1, 59425 Unna">
-                </div>
 
-                <div id="empfehlungContainer" class="empfehlung-section" style="display: none;">
-                    <h4><i class="fa-solid fa-gift"></i> Wen möchten Sie empfehlen?</h4>
-                    <div class="form-group" style="margin-bottom: 8px;">
-                        <label for="empfName">Name der empfohlenen Person / Firma</label>
-                        <input type="text" id="empfName" placeholder="Max Mustermann / Musterfirma GmbH">
-                    </div>
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label for="empfTelefon">Telefonnummer der empfohlenen Person</label>
-                        <input type="tel" id="empfTelefon" placeholder="0170 / 9876543">
-                    </div>
-                </div>
-                
-                <div class="modal-buttons">
-                    <button type="button" class="action-btn close-btn" onclick="closeModal()">Abbrechen</button>
-                    <button type="submit" class="action-btn btn-green" id="submitBtn">Absenden</button>
-                </div>
-            </form>
-        </div>
-    </div>
+      <div class="link-stack">
+        <a href="https://partner.suri-tec.de/?partnerid=15322" target="_blank" rel="noopener" class="link-card-btn" data-track="suritec_partner_link">
+          <div class="link-card-text">
+            <strong>Offizielle Suritec-Partnerseite</strong>
+            <span>Alle System-Details & Infos direkt über mein Partnerportal</span>
+          </div>
+          <div class="arrow-badge">→</div>
+        </a>
 
+
+        <a href="https://docs.google.com/forms/d/1QnJgCwRUzLu7TJS4g43PjOysm0Ox5P9ZKnWlKyXju9w/viewform" target="_blank" rel="noopener" class="link-card-btn" data-track="vip_form_link">
+          <div class="link-card-text">
+            <strong>VIP-Kreis & Empfehlungs-Vorteil sichern</strong>
+            <span>Exklusive Sicherheits-Tipps & attraktive Prämien sichern</span>
+          </div>
+          <div class="arrow-badge">★</div>
+        </a>
+      </div>
+
+
+      <div class="social-row">
+        <a href="https://www.youtube.com/@tbalarmanlagen" target="_blank" rel="noopener" class="social-btn" data-track="social_youtube">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          YouTube
+        </a>
+
+
+        <a href="https://www.instagram.com/tb.alarmanlagen" target="_blank" rel="noopener" class="social-btn" data-track="social_instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          Instagram
+        </a>
+
+
+        <a href="https://www.facebook.com/search/top?q=TB%20Alarmanlagen" target="_blank" rel="noopener" class="social-btn" data-track="social_facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+          </svg>
+          Facebook
+        </a>
+      </div>
+    </section>
+
+
+    <!-- 6. QR-CODE ZUM WEITERZEIGEN -->
+    <section class="card qr-section">
+      <div class="section-label" style="justify-content: center;">
+        <span>📱</span> Direkt weiterempfehlen
+      </div>
+      <div class="qr-box">
+        <img id="qrCodeImg" src="" alt="QR-Code zur digitalen Visitenkarte" />
+      </div>
+      <p class="qr-hint">Einfach mit der Handykamera scannen & Karte teilen</p>
+    </section>
+
+
+    <!-- 7. FOOTER & BESUCHERZÄHLER -->
     <footer>
-        &copy; 2026 TB-Alarmanlagen &bull; <span id="footerPartner">Thomas Becker</span> &bull; Tel: <span id="footerTel">015785267111</span>
+      <div>© <span id="currentYear"></span> TB-Alarmanlagen • Thomas Becker • 59425 Unna</div>
+      <div class="counter-wrap">
+        <a href="https://www.besucherzaehler-kostenlos.de" target="_blank" rel="noopener">besucherzaehler-kostenlos.de</a>
+        <script type="text/javascript" src="https://www.besucherzaehler-kostenlos.de/js/counter.js.php?c=www.tb-alarmanlagen.de"></script>
+      </div>
     </footer>
 
-    <script>
-        // --- ROBUSTER URL-PARAMETER AUSLESUNGS-MODUS ---
-        const urlParams = new URLSearchParams(window.location.search);
-        
-        // Versuche den Namen auf verschiedene Weisen zu finden, falls Sonderzeichen im Link sind
-        let partnerName = urlParams.get('name');
-        let partnerOrt = urlParams.get('ort');
-        let partnerTel = urlParams.get('tel');
 
-        // Fallback-Sicherheitsnetz für fehlerhafte Trennzeichen in IONOS/Elify Weiterleitungen
-        if (!partnerName && window.location.search.includes('name=')) {
-            const match = window.location.search.match(/name=([^&]+)/);
-            if (match) partnerName = decodeURIComponent(match[1].replace(/\+/g, ' '));
-        }
-        if (!partnerOrt && window.location.search.includes('ort=')) {
-            const match = window.location.search.match(/ort=([^&]+)/);
-            if (match) partnerOrt = decodeURIComponent(match[1].replace(/\+/g, ' '));
-        }
-        if (!partnerTel && window.location.search.includes('tel=')) {
-            const match = window.location.search.match(/tel=([^&]+)/);
-            if (match) partnerTel = decodeURIComponent(match[1].replace(/\+/g, ' '));
-        }
+  </main>
 
-        // Jetzt die Werte einsetzen, falls vorhanden
-        if (partnerName && partnerName.trim() !== '') {
-            document.getElementById('pageTitle').innerText = 'TB-Alarmanlagen - Partner: ' + partnerName;
-            document.getElementById('headerName').innerHTML = 'TB-ALARMANLAGEN &ndash; Partner: ' + partnerName;
-            document.getElementById('footerPartner').innerText = partnerName;
-        }
-        if (partnerOrt && partnerOrt.trim() !== '') {
-            document.getElementById('headerOrt').innerText = 'Ihr Experte vor Ort: ' + partnerOrt;
-        }
-        if (partnerTel && partnerTel.trim() !== '') {
-            document.getElementById('footerTel').innerText = partnerTel;
-        }
 
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxpHnbeLD2N7xj7_sdtpuZbeoSJQFh6cXZ0h9tnpKc4xLdibi8E-dkn4aCcPRT5cBv_/exec';
+  <!-- VERSTECKTES KLICK-STATISTIK-FENSTER (3x auf Logo tippen) -->
+  <div class="stats-modal" id="statsModal">
+    <div class="stats-dialog">
+      <h3>
+        <span>📊 V-Card Klick-Statistik</span>
+      </h3>
+      <ul class="stats-list" id="statsList"></ul>
+      <div class="stats-actions">
+        <button type="button" class="btn-reset-stats" id="btnResetStats">Zurücksetzen</button>
+        <button type="button" class="btn-close-stats" id="btnCloseStats">Schließen</button>
+      </div>
+    </div>
+  </div>
 
-        // --- MUSIK-LOGIK ---
-        const musicBtn = document.getElementById('musicToggle');
-        const bgMusic = document.getElementById('bgMusic');
-        let isPlaying = false;
 
-        musicBtn.addEventListener('click', () => {
-            if (isPlaying) {
-                bgMusic.pause();
-                musicBtn.innerHTML = '<i class="fa-solid fa-music"></i> Hintergrundmusik ein / aus';
-            } else {
-                bgMusic.play().catch(e => console.log("Autoplay blockiert:", e));
-                musicBtn.innerHTML = '<i class="fa-solid fa-pause"></i> Musik läuft (Stoppen)';
-            }
-            isPlaying = !isPlaying;
+  <script>
+    // 1. Aktuelles Jahr setzen
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+
+    // 2. Dynamischen QR-Code für die aktuelle Seite (oder Fallback www.tb-alarmanlagen.de) erzeugen
+    (function setupQRCode() {
+      const targetUrl = window.location.href.startsWith("http")
+        ? window.location.href
+        : "https://www.tb-alarmanlagen.de";
+      const qrImg = document.getElementById("qrCodeImg");
+      qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&data=" + encodeURIComponent(targetUrl);
+    })();
+
+
+    // 3. vCard (.vcf) Download generieren
+    document.getElementById("btnSaveVcard").addEventListener("click", function () {
+      const vcardLines = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Becker;Thomas;;;",
+        "FN:Thomas Becker – TB-Alarmanlagen",
+        "ORG:TB-Alarmanlagen",
+        "TITLE:Sicherheitsfachmann (Autorisierter Suritec-Partner)",
+        "TEL;TYPE=CELL,VOICE:+4915785267111",
+        "EMAIL;TYPE=PREF,INTERNET:info@tb-alarmanlagen.de",
+        "URL:https://www.tb-alarmanlagen.de",
+        "ADR;TYPE=WORK:;;;Unna;;59425;Deutschland",
+        "NOTE:Suritec FR.ED Frühwarnsystem – Weil Ihr Schutz Gold wert ist.",
+        "END:VCARD"
+      ];
+
+
+      const blob = new Blob([vcardLines.join("\r\n")], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Thomas_Becker_TB-Alarmanlagen.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+
+    // 4. Lokales Klick-Tracking & versteckter 3-fach-Tipp auf das Logo
+    (function setupTracking() {
+      const STORAGE_KEY = "tb_vcard_stats_v1";
+      const labels = {
+        page_views: "Seitenaufrufe (dieses Gerät)",
+        vcard_download: "Kontakt gespeichert (.vcf)",
+        call_click: "Anrufen geklickt",
+        whatsapp_click: "WhatsApp Direktkontakt",
+        email_click: "E-Mail geklickt",
+        fred_accordion: "FR.ED Erklärung geöffnet",
+        live_test_cta: "5-Minuten-Live-Test angefragt",
+        suritec_partner_link: "Suritec-Partnerseite",
+        vip_form_link: "VIP-Kreis Formular",
+        social_youtube: "YouTube Kanal",
+        social_instagram: "Instagram Profil",
+        social_facebook: "Facebook"
+      };
+
+
+      function getStats() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+
+      function incrementStat(key) {
+        const stats = getStats();
+        stats[key] = (stats[key] || 0) + 1;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+        } catch (e) {}
+      }
+
+
+      incrementStat("page_views");
+
+
+      document.querySelectorAll("[data-track]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          incrementStat(el.getAttribute("data-track"));
         });
+      });
 
-        // --- FORMULAR- & MODAL-LOGIK ---
-        let auswahlBereich = 'Privatkunde';
 
-        function setTarget(typ) {
-            auswahlBereich = typ;
-            const btnP = document.getElementById('btnPrivat');
-            const btnG = document.getElementById('btnGewerbe');
+      let tapCount = 0;
+      let tapTimer = null;
+      const logoTrigger = document.getElementById("secretLogoTrigger");
+      const modal = document.getElementById("statsModal");
+      const statsList = document.getElementById("statsList");
 
-            if (typ === 'Privatkunde') {
-                btnP.classList.add('active');
-                btnG.classList.remove('active');
-            } else {
-                btnG.classList.add('active');
-                btnP.classList.remove('active');
-            }
+
+      function renderStats() {
+        const stats = getStats();
+        statsList.innerHTML = "";
+        Object.keys(labels).forEach(function (key) {
+          const li = document.createElement("li");
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = labels[key];
+          const valSpan = document.createElement("span");
+          valSpan.textContent = stats[key] || 0;
+          li.appendChild(nameSpan);
+          li.appendChild(valSpan);
+          statsList.appendChild(li);
+        });
+      }
+
+
+      logoTrigger.addEventListener("click", function () {
+        tapCount++;
+        clearTimeout(tapTimer);
+        if (tapCount >= 3) {
+          tapCount = 0;
+          renderStats();
+          modal.classList.add("active");
+        } else {
+          tapTimer = setTimeout(function () {
+            tapCount = 0;
+          }, 700);
         }
+      });
 
-        let aktuellerAktionstyp = '';
 
-        function openModal(titel) {
-            aktuellerAktionstyp = titel;
-            document.getElementById('modalTitle').innerText = titel + ' (' + auswahlBereich + ')';
-            
-            const empfContainer = document.getElementById('empfehlungContainer');
-            if (titel.includes('Tankgutschein')) {
-                empfContainer.style.display = 'block';
-            } else {
-                empfContainer.style.display = 'none';
-            }
+      document.getElementById("btnCloseStats").addEventListener("click", function () {
+        modal.classList.remove("active");
+      });
 
-            document.getElementById('actionModal').style.display = 'flex';
+
+      document.getElementById("btnResetStats").addEventListener("click", function () {
+        localStorage.removeItem(STORAGE_KEY);
+        renderStats();
+      });
+
+
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) {
+          modal.classList.remove("active");
         }
-
-        function closeModal() {
-            document.getElementById('actionModal').style.display = 'none';
-        }
-
-        function submitForm(event) {
-            event.preventDefault();
-            
-            const submitBtn = document.getElementById('submitBtn');
-            submitBtn.innerText = 'Wird gesendet...';
-            submitBtn.disabled = true;
-
-            const formData = new URLSearchParams({
-                vorname: document.getElementById('vorname').value,
-                name: document.getElementById('name').value,
-                email: document.getElementById('email').value,
-                telefon: document.getElementById('telefon').value,
-                adresse: document.getElementById('adresse').value,
-                typ: auswahlBereich,
-                aktion: aktuellerAktionstyp + (aktuellerAktionstyp.includes('Tankgutschein') ? ' (30€ Kauf + 50€ Inbetriebnahme)' : ''),
-                empfehlung: document.getElementById('empfehlungContainer').style.display !== 'none' 
-                            ? (document.getElementById('empfName').value + ' (Tel: ' + document.getElementById('empfTelefon').value + ')') 
-                            : 'Keine Angabe',
-                partner: partnerName ? partnerName : 'Thomas Becker'
-            });
-
-            fetch(SCRIPT_URL, {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => response.json())
-            .then(data => {
-                closeModal();
-                alert('Vielen Dank! Ihre Angaben wurden erfolgreich übermittelt. Wir werden uns schnellstmöglich bei Ihnen melden.');
-                document.getElementById('contactForm').reset();
-                submitBtn.innerText = 'Absenden';
-                submitBtn.disabled = false;
-            })
-            .catch(error => {
-                closeModal();
-                alert('Vielen Dank! Ihre Angaben wurden übermittelt. Wir werden uns schnellstmöglich bei Ihnen melden.');
-                document.getElementById('contactForm').reset();
-                submitBtn.innerText = 'Absenden';
-                submitBtn.disabled = false;
-            });
-        }
-    </script>
+      });
+    })();
+  </script>
 </body>
 </html>
