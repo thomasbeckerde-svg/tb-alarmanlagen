@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TB-Alarmanlagen | Thomas Becker</title>
+  <link rel="icon" type="image/jpeg" href="Logo-VCart.jpg" />
+  <link rel="apple-touch-icon" href="Logo-VCart.jpg" />
   <style>
     :root{--bg:#0b0c10;--card:#14161d;--border:rgba(245,166,35,.25);--gold:#f5b942;--orange:#f97316;--text:#f8fafc;--muted:#94a3b8}
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -11,15 +13,15 @@
     .container{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
     .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px 18px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
     .label{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:6px}
-    .profile{text-align:center;padding-top:24px}
-    .logo{width:104px;height:104px;margin:0 auto 14px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--gold),var(--orange));box-shadow:0 0 24px rgba(249,115,22,.35);cursor:pointer}
-    .logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;background:#0b0c10;display:block}
+    .profile{text-align:center;padding-top:18px}
+    .header-rect{width:100%;margin:0 auto 16px;border-radius:16px;padding:3px;background:linear-gradient(135deg,var(--gold),var(--orange));box-shadow:0 0 24px rgba(249,115,22,.3);cursor:pointer;overflow:hidden}
+    .header-rect img{width:100%;height:auto;border-radius:13px;background:#0b0c10;display:block}
     .slogan{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
     h1{font-size:24px;font-weight:800;color:#fff;margin-bottom:2px}
     .sub{font-size:14px;color:var(--muted);margin-bottom:12px}
     .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,185,66,.12);border:1px solid rgba(245,185,66,.32);color:var(--gold);font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px}
-    .vid{width:100%;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.1)}
-    .vid video{width:100%;display:block;max-height:360px;object-fit:cover}
+    .vid{width:100%;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(245,185,66,.28)}
+    .vid video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
     .btn{width:100%;border:none;border-radius:14px;padding:15px 16px;font-size:15px;font-weight:800;color:#0b0c10;background:linear-gradient(90deg,var(--gold),var(--orange));cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-shadow:0 6px 18px rgba(249,115,22,.3)}
     .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
     .qbtn{background:#1d202b;border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:12px 6px;color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600}
@@ -63,7 +65,7 @@
 <body>
   <main class="container">
     <section class="card profile">
-      <div class="logo" id="logoTrigger"><img src="logo-tb.jpg" alt="TB-Alarmanlagen" /></div>
+      <div class="header-rect" id="logoTrigger"><img src="Bild-VCart.jpg" alt="TB-Alarmanlagen – FR.ED Frühwarnsystem" /></div>
       <div class="slogan">&bdquo;Weil Ihr Schutz Gold wert ist.&ldquo;</div>
       <h1>Thomas Becker</h1>
       <p class="sub">Sicherheitsfachmann &bull; 59425 Unna</p>
@@ -71,10 +73,14 @@
     </section>
 
 
+
+
     <section class="card">
       <div class="label">&#9654; Pers&ouml;nliche Begr&uuml;&szlig;ung</div>
-      <div class="vid"><video controls playsinline preload="metadata" poster="logo-tb.jpg"><source src="11Begruessung.mp4" type="video/mp4" /></video></div>
+      <div class="vid"><video controls playsinline preload="metadata"><source src="Video-VCart.mp4" type="video/mp4" /></video></div>
     </section>
+
+
 
 
     <section class="card">
@@ -97,16 +103,18 @@
     </section>
 
 
+
+
     <section class="card">
       <div class="label">&#9889; Einbruchschutz neu gedacht</div>
-      <div class="banner"><img src="suritec-fred-banner.jpg" alt="Suritec FR.ED" /></div>
-      <h2>Das Suritec FR.ED Fr&uuml;hwarnsystem</h2>
+      <div class="banner"><img src="Hauptteil-VCart.jpg" alt="Suritec FR.ED Frühwarnsystem" /></div>
+      <h2>Das Fr&uuml;hwarnsystem FR.ED von Suritec</h2>
       <p class="desc">Schl&auml;gt Alarm, <strong>bevor</strong> der T&auml;ter &uuml;berhaupt im Haus ist &ndash; ganz ohne aufwendige Verkabelung, Bohren oder Baustelle.</p>
       <details>
-        <summary><span>Wie funktioniert FR.ED in 30 Sekunden?</span><span>&#9660;</span></summary>
+        <summary><span>Wie funktioniert FR.ED? In 30 Sekunden erkl&auml;rt.</span><span>&#9660;</span></summary>
         <div class="acc">
           <ul>
-            <li><strong>Fr&uuml;hwarnung statt Nachsicht:</strong> Erkennt den Einbruchsversuch bereits an der Au&szlig;enh&uuml;lle &uuml;ber feinste Druck- und Infraschallwellen.</li>
+            <li><strong>Fr&uuml;hzeitig gewarnt. Rechtzeitig reagieren:</strong> Erkennt den Einbruchsversuch bereits an der Au&szlig;enh&uuml;lle &uuml;ber feinste Druck- und Infraschallwellen.</li>
             <li><strong>Kein Umbau n&ouml;tig:</strong> Einfach aufstellen und einstecken &ndash; sch&uuml;tzt bis zu 1.000 m&sup2; ohne zus&auml;tzliche Sensoren.</li>
             <li><strong>Made in Germany:</strong> F&uuml;r Heim &amp; Gewerbe &ndash; live bei Ihnen vor Ort erlebbar.</li>
           </ul>
@@ -118,15 +126,17 @@
     </section>
 
 
+
+
     <section class="card">
       <div class="label">&#128279; Mehr erfahren &amp; Vorteile sichern</div>
       <div class="links">
         <a href="https://partner.suri-tec.de/?partnerid=15322" target="_blank" rel="noopener" class="litem" onclick="trackClick('Suritec-Partnerseite')">
-          <div><strong>Offizielle Suritec-Partnerseite</strong><span>Alle System-Details &amp; Infos direkt &uuml;ber mein Partnerportal</span></div>
+          <div><strong>Offizielle Suritec-Partnerseite</strong><span>Alle Systemdetails &amp; Infos direkt &uuml;ber mein Partnerportal</span></div>
           <div class="pill">&#10132;</div>
         </a>
         <a href="https://docs.google.com/forms/d/1QnJgCwRUzLu7TJS4g43PjOysm0Ox5P9ZKnWlKyXju9w/viewform" target="_blank" rel="noopener" class="litem" onclick="trackClick('VIP-Formular')">
-          <div><strong>VIP-Kreis &amp; Empfehlungs-Vorteil</strong><span>Exklusive Sicherheits-Tipps &amp; attraktive Pr&auml;mien sichern</span></div>
+          <div><strong>VIP-Kreis &amp; Empfehlungsvorteile</strong><span>Exklusive Sicherheitstipps &amp; attraktive Pr&auml;mien (Tankgutschein / Ladekarte)</span></div>
           <div class="pill">&#9733;</div>
         </a>
       </div>
@@ -138,6 +148,8 @@
     </section>
 
 
+
+
     <section class="card qr">
       <div class="label" style="justify-content:center">&#128242; Direkt teilen &amp; empfehlen</div>
       <div class="qrbox"><img id="qrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fwww.tb-alarmanlagen.de" alt="QR-Code" /></div>
@@ -145,10 +157,14 @@
     </section>
 
 
+
+
     <section id="admin">
-      <h3>&#128202; Lokale Klick-Statistik</h3>
+      <h3>&#128202; Lokale Klickstatistik</h3>
       <ul id="statsList"></ul>
     </section>
+
+
 
 
     <footer>
@@ -166,6 +182,8 @@
   </main>
 
 
+
+
   <div class="modal" id="impModal" onclick="if(event.target===this)closeModal('impModal')">
     <div class="mbox">
       <div class="mhead"><h3>Impressum</h3><button class="mclose" onclick="closeModal('impModal')">&times;</button></div>
@@ -181,6 +199,8 @@
   </div>
 
 
+
+
   <div class="modal" id="dsgvoModal" onclick="if(event.target===this)closeModal('dsgvoModal')">
     <div class="mbox">
       <div class="mhead"><h3>Datenschutzerkl&auml;rung</h3><button class="mclose" onclick="closeModal('dsgvoModal')">&times;</button></div>
@@ -188,14 +208,16 @@
       <p>Thomas Becker, TB-Alarmanlagen, Salinenstra&szlig;e 2e, 59425 Unna, E-Mail: info@tb-alarmanlagen.de, Tel.: +49 1578 5267111.</p>
       <h4>2. Hosting (GitHub Pages)</h4>
       <p>Diese Visitenkarte wird &uuml;ber GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Aufruf werden technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Browsertyp) zur Auslieferung der Seite verarbeitet (Art. 6 Abs. 1 lit. f DSGVO).</p>
-      <h4>3. Kontaktaufnahme &amp; Externe Links</h4>
-      <p>Bei Kontakt per Telefon, E-Mail, WhatsApp (WhatsApp Ireland Ltd.) oder &uuml;ber das VIP-Formular (Google Forms, Google Ireland Ltd.) werden Ihre Angaben zur Bearbeitung Ihrer Anfrage verarbeitet (Art. 6 Abs. 1 lit. b DSGVO). Externe Links &ouml;ffnen erst nach Ihrem aktiven Klick.</p>
+      <h4>3. Kontaktaufnahme und externe Links</h4>
+      <p>Bei einer Kontaktaufnahme per Telefon, E-Mail, WhatsApp (WhatsApp Ireland Ltd.) oder &uuml;ber das VIP-Formular (Google Forms, Google Ireland Ltd.) werden Ihre Angaben zur Bearbeitung Ihrer Anfrage verarbeitet (Art. 6 Abs. 1 lit. b DSGVO). Externe Links werden erst ge&ouml;ffnet, wenn Sie darauf klicken.</p>
       <h4>4. QR-Code &amp; Besucherz&auml;hler</h4>
-      <p>Zur Darstellung des QR-Codes (qrserver.com) und des anonymisierten Besucherz&auml;hlers (besucherzaehler-kostenlos.de) wird Ihre IP-Adresse kurzzeitig an die jeweiligen Server &uuml;bermittelt. Es werden keine Werbe-Cookies gesetzt; die Klick-Statistik wird ausschlie&szlig;lich lokal in Ihrem eigenen Browser gespeichert.</p>
+      <p>Zur Darstellung des QR-Codes (qrserver.com) und des anonymisierten Besucherz&auml;hlers (besucherzaehler-kostenlos.de) wird Ihre IP-Adresse kurzzeitig an die jeweiligen Server &uuml;bermittelt. Es werden keine Werbe-Cookies gesetzt; die Klickstatistik wird ausschlie&szlig;lich lokal in Ihrem eigenen Browser gespeichert.</p>
       <h4>5. Ihre Rechte</h4>
       <p>Sie haben jederzeit das Recht auf Auskunft, Berichtigung, L&ouml;schung und Einschr&auml;nkung der Verarbeitung Ihrer personenbezogenen Daten sowie ein Beschwerderecht bei der zust&auml;ndigen Datenschutzaufsichtsbeh&ouml;rde.</p>
     </div>
   </div>
+
+
 
 
   <script>
