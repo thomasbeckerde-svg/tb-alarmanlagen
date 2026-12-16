@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
@@ -60,6 +60,14 @@
     .mhead h3{color:var(--gold);font-size:16px}
     .mclose{background:rgba(255,255,255,.1);border:none;color:#fff;width:28px;height:28px;border-radius:50%;font-size:16px;cursor:pointer}
     .mbox h4{color:#fff;margin:10px 0 3px;font-size:13px}
+    /* Dynamische Monatsaktion */
+    #monatsaktion-box{display:none;background:linear-gradient(145deg,#1a1710,#111218);border:2px solid var(--gold);box-shadow:0 8px 24px rgba(245,185,66,.18);text-align:center}
+    .aktion-badge{display:inline-block;background:linear-gradient(90deg,var(--gold),var(--orange));color:#0b0c10;font-weight:800;font-size:11px;letter-spacing:.07em;text-transform:uppercase;padding:5px 14px;border-radius:999px;margin-bottom:12px}
+    #aktion-titel{margin:0 0 8px 0;font-size:19px;font-weight:800;color:var(--gold)}
+    #aktion-text{margin:0 0 14px 0;font-size:13.5px;line-height:1.5;color:#e5e7eb}
+    #aktion-bild{display:none;width:100%;max-height:320px;object-fit:cover;border-radius:14px;margin-bottom:14px;border:1px solid rgba(245,185,66,.35)}
+    #aktion-video-wrap{display:none;position:relative;width:100%;padding-bottom:56.25%;margin-bottom:14px;border-radius:14px;overflow:hidden;border:1px solid rgba(245,185,66,.35);background:#000}
+    #aktion-video{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
   </style>
 </head>
 <body>
@@ -73,14 +81,10 @@
     </section>
 
 
-
-
     <section class="card">
       <div class="label">&#9654; Pers&ouml;nliche Begr&uuml;&szlig;ung</div>
       <div class="vid"><video controls playsinline preload="metadata"><source src="Video-VCart.mp4" type="video/mp4" /></video></div>
     </section>
-
-
 
 
     <section class="card">
@@ -103,6 +107,17 @@
     </section>
 
 
+    <!-- Dynamische Monatsaktion (gesteuert über Google Sheets) -->
+    <section class="card" id="monatsaktion-box">
+      <div class="aktion-badge">&#128293; Aktion des Monats</div>
+      <h2 id="aktion-titel"></h2>
+      <p id="aktion-text"></p>
+      <img id="aktion-bild" alt="Aktuelle Monatsaktion TB-Alarmanlagen" loading="lazy" />
+      <div id="aktion-video-wrap">
+        <iframe id="aktion-video" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      </div>
+      <a id="aktion-btn" href="https://api.whatsapp.com/send?phone=4915785267111" target="_blank" rel="noopener" class="btn" onclick="trackClick('Monatsaktion')"></a>
+    </section>
 
 
     <section class="card">
@@ -126,8 +141,6 @@
     </section>
 
 
-
-
     <section class="card">
       <div class="label">&#128279; Mehr erfahren &amp; Vorteile sichern</div>
       <div class="links">
@@ -148,8 +161,6 @@
     </section>
 
 
-
-
     <section class="card qr">
       <div class="label" style="justify-content:center">&#128242; Direkt teilen &amp; empfehlen</div>
       <div class="qrbox"><img id="qrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fwww.tb-alarmanlagen.de" alt="QR-Code" /></div>
@@ -157,14 +168,10 @@
     </section>
 
 
-
-
     <section id="admin">
       <h3>&#128202; Lokale Klickstatistik</h3>
       <ul id="statsList"></ul>
     </section>
-
-
 
 
     <footer>
@@ -182,8 +189,6 @@
   </main>
 
 
-
-
   <div class="modal" id="impModal" onclick="if(event.target===this)closeModal('impModal')">
     <div class="mbox">
       <div class="mhead"><h3>Impressum</h3><button class="mclose" onclick="closeModal('impModal')">&times;</button></div>
@@ -197,8 +202,6 @@
       <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
     </div>
   </div>
-
-
 
 
   <div class="modal" id="dsgvoModal" onclick="if(event.target===this)closeModal('dsgvoModal')">
@@ -218,8 +221,6 @@
   </div>
 
 
-
-
   <script>
     function openModal(id){document.getElementById(id).classList.add("open")}
     function closeModal(id){document.getElementById(id).classList.remove("open")}
@@ -237,6 +238,35 @@
       l.innerHTML=k.length?k.map(x=>"<li>&bull; <strong>"+x+":</strong> "+s[x]+" Klick(s)</li>").join(""):"<li>Noch keine Klicks erfasst.</li>";
       p.style.display=p.style.display==="block"?"none":"block";}
     });
+
+    /* Dynamische Monatsaktion aus Google Sheets laden */
+    (function(){
+      const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbytfNpNzAl4nPhq5hpXDGGWj8O9MFj_UVY_cIDMSVPol8i5gd74n0hOZCmJbs-B2x9c/exec";
+      fetch(WEB_APP_URL)
+        .then(r => r.json())
+        .then(data => {
+          if (!data || !data.aktiv) return;
+          document.getElementById("aktion-titel").textContent = data.titel || "Aktuelle Monatsaktion";
+          document.getElementById("aktion-text").textContent = data.text || "";
+          const btn = document.getElementById("aktion-btn");
+          btn.textContent = data.buttonText || "Jetzt Aktion per WhatsApp anfragen";
+          const msg = encodeURIComponent("Hallo Thomas, ich interessiere mich für die aktuelle Monatsaktion: " + (data.titel || ""));
+          btn.href = "https://api.whatsapp.com/send?phone=4915785267111&text=" + msg;
+          if (data.bild) {
+            const img = document.getElementById("aktion-bild");
+            img.src = data.bild;
+            img.style.display = "block";
+          }
+          if (data.videoEmbed) {
+            const vWrap = document.getElementById("aktion-video-wrap");
+            const vFrame = document.getElementById("aktion-video");
+            vFrame.src = data.videoEmbed;
+            vWrap.style.display = "block";
+          }
+          document.getElementById("monatsaktion-box").style.display = "block";
+        })
+        .catch(() => {});
+    })();
   </script>
 </body>
 </html>
